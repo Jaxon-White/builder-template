@@ -126,7 +126,6 @@ export const QUESTIONS: Question[] = [
     id: "with-partner",
     area: "with",
     parent: "with",
-    showIf: (r) => r["with-kids"] !== "yes",
     text: "Do you have a spouse or partner with you?",
     effects: { yes: { household: "partner" } },
   },
@@ -336,7 +335,9 @@ export function toIntake(r: AnswerRecord): IntakeAnswers {
     if (!e) continue;
     out.needs.push(...(e.needs ?? []));
     out.situations.push(...(e.situations ?? []));
-    if (e.household) out.household = e.household;
+    // "With children" wins over "with a partner": it's the one matching uses (family shelters,
+    // places that don't take children). The summary still shows both.
+    if (e.household && out.household !== "kids") out.household = e.household;
     if (e.gender) out.gender = e.gender;
   }
   out.needs = [...new Set(out.needs)];

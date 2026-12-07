@@ -132,7 +132,11 @@ function Summary({
   ).filter((n) => !found.needs.includes(n));
 
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
-  const about = [found.household && HOUSEHOLD_LABELS[found.household], found.gender === "man" ? "Man" : found.gender === "woman" ? "Woman" : null].filter(Boolean);
+  const household =
+    found.household === "kids" && record["with-partner"] === "yes"
+      ? "With children and a partner or spouse"
+      : found.household && HOUSEHOLD_LABELS[found.household];
+  const about = [household,found.gender === "man" ? "Man" : found.gender === "woman" ? "Woman" : null].filter(Boolean);
 
   return (
     <div className="space-y-6">

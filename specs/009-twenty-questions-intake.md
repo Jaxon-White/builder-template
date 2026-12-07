@@ -45,7 +45,8 @@ question above them.
    - Do you have a pet with you? → has a pet
 3. **Who's with you: Is anyone with you, like children or a partner?** (No → on their own)
    - Do you have children with you? → with children
-   - *(if no children)* Do you have a spouse or partner with you? → with a partner
+   - Do you have a spouse or partner with you? → with a partner (if both, "with children" is
+     used for matching and the summary shows both)
 4. **Everyday basics: Are you short on everyday basics, like food, clothes, a phone or a way to get around?**
    - Do you need food? → Food
    - Do you need clothes, a coat, blankets, baby items or things for a home? → Clothing/Household
