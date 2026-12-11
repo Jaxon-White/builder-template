@@ -6,7 +6,7 @@ export default async function MatchesPage({ searchParams }: PageProps<"/matches"
   const sp = { ...(await searchParams) };
   const all = await getFinderResources();
   return (
-    <MyPlacesGate view="matches" sp={sp}>
+    <MyPlacesGate view="matches" shared={all} sp={sp}>
       <MatchesView all={all} sp={sp} />
     </MyPlacesGate>
   );

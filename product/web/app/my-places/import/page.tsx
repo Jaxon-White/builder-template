@@ -50,7 +50,7 @@ export default function ImportPage() {
       setSaveFailed(true);
       return;
     }
-    router.push("/my-places");
+    router.push("/");
   }
 
   return (

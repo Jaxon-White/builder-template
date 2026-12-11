@@ -98,7 +98,7 @@ export function ResourcesView({ all, sp, mine }: { all: Resource[]; sp: Params; 
       <div className="flex items-baseline justify-between gap-3">
         <h1 className="text-2xl font-semibold">{mine ? "Your places" : "All resources"}</h1>
         <Link href="/my-places" className="shrink-0 text-sm font-medium text-primary underline">
-          {mine ? "Edit my places" : "Not near Provo?"}
+          My places
         </Link>
       </div>
 

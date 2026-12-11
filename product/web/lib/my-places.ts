@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from "react";
-import { HAS_PLACES_ATTR, MY_PLACES_KEY as KEY } from "@/lib/my-places-key";
+import { MY_PLACES_KEY as KEY, SHARED_ONLY_ATTR, USE_PROVO_KEY } from "@/lib/my-places-key";
 import { DAY_HOURS_FIELDS, type DailyHours, type Resource } from "@/lib/types";
 
-// A leader's own places (spec 010, decision 008). They live only in this browser's storage and
-// are never sent to the server. Browser-only: call these from client components.
+// A leader's own places (spec 010, decisions 008 and 009), and whether they turned on the
+// phone-checked Provo starter list. Both live only in this browser's storage and are never sent
+// to the server. Browser-only: call these from client components.
 
 const CHANGED = "my-places-changed";
 
@@ -83,6 +84,20 @@ function read(): Resource[] {
   return cached;
 }
 
+function readUseProvo(): boolean {
+  try {
+    return localStorage.getItem(USE_PROVO_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** Keeps the <html> attribute the <head> script sets in step with the saved state. */
+function changed() {
+  document.documentElement.toggleAttribute(SHARED_ONLY_ATTR, readUseProvo() && read().length === 0);
+  window.dispatchEvent(new Event(CHANGED));
+}
+
 /** Saves the whole list. False if the browser refused (storage full or blocked). */
 function write(list: Resource[]): boolean {
   try {
@@ -90,8 +105,7 @@ function write(list: Resource[]): boolean {
   } catch {
     return false;
   }
-  document.documentElement.toggleAttribute(HAS_PLACES_ATTR, list.length > 0);
-  window.dispatchEvent(new Event(CHANGED));
+  changed();
   return true;
 }
 
@@ -108,6 +122,22 @@ function subscribe(onChange: () => void) {
 /** The leader's places, or null while the page is still loading (on the server, always null). */
 export function useMyPlaces(): Resource[] | null {
   return useSyncExternalStore(subscribe, read, () => null);
+}
+
+/** Whether the Provo starter list is on, or null while the page is still loading. */
+export function useProvoStarter(): boolean | null {
+  return useSyncExternalStore(subscribe, readUseProvo, () => null);
+}
+
+export function setProvoStarter(on: boolean): boolean {
+  try {
+    if (on) localStorage.setItem(USE_PROVO_KEY, "1");
+    else localStorage.removeItem(USE_PROVO_KEY);
+  } catch {
+    return false;
+  }
+  changed();
+  return true;
 }
 
 export function addPlaces(places: Resource[]): boolean {

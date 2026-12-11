@@ -13,8 +13,9 @@ asked for this yet. It's a bet that the app can be useful beyond Provo.
 
 ## What we're building
 
-A **My places** page where a leader adds the places they know near them. From then on, the app
-works from their list instead of the Provo list.
+A **My places** page where every leader builds their own list of places, mostly by having their
+own AI find them (below), plus custom places they type in. The app works only from that list
+(changed 10 Dec, see Changes).
 
 - **Saved only on their device.** Places are kept in the browser's own storage
   (`localStorage`) and never sent to the server. Nobody else sees them. There is no new backend
@@ -24,10 +25,15 @@ works from their list instead of the Provo list.
   address are required. Optional fields: other categories it covers, city, state, a short
   description, daily hours (the same hours fields upkeep uses), open 24 hours, walk-ins welcome,
   free, website, who it's for (HQ's For groups), who qualifies, how to apply and what to bring.
-- **Once their list has a place, the finder uses only their places.** Intake results and the
-  Resources tab show their places and no Provo places. Intake asks only about needs their
-  places cover, the same rule spec 009 uses. If they delete every place, the Provo list comes
-  back.
+- **Everyone starts on Find places.** With an empty list, the home page is the Find places
+  screen: the AI search first, then "Add a custom place," then the Provo starter. Find help and
+  Resources say "No places yet" and link there.
+- **The finder uses only the leader's list.** Intake results and the Resources tab show their
+  places. Intake asks only about needs their places cover, the same rule spec 009 uses.
+- **The Provo list is an opt-in starter.** "Near Provo, Utah? Use our phone-checked places" is a
+  switch on My places. When on, the 10 shared places join the leader's list, live from the
+  server, so upkeep corrections and "Vetted" badges still apply. It's a saved setting on the
+  device, not a copy.
 - **Their cards say "Added by you"** in place of the "Confirmed by phone" badge, so nobody
   mistakes them for places the upkeep team checked.
 - **"Open now" uses the device's time zone** for their places, not Utah time.
@@ -73,7 +79,7 @@ Typing places in by hand stays, for leaders who don't use AI.
 - Printing a place from My places. The Print button is hidden for these places.
 - Monthly upkeep calls for these places.
 - Picking HQ subcategories in the form.
-- Showing the Provo list and their own list side by side.
+- Removing the upkeep role or queue. Upkeep volunteers still call the Provo list (decision 009).
 
 ## Known risks
 
@@ -92,10 +98,12 @@ Typing places in by hand stays, for leaders who don't use AI.
 
 ## Definition of done
 
-- [ ] On a new browser, a leader adds a place in another state from My places, and it appears
-      in the Resources tab and in intake results. No Provo places are shown.
+- [ ] On a new browser, signing in lands on Find places. A place added there appears in the
+      Resources tab and in intake results. No Provo places are shown unless the starter is on.
+- [ ] Turning on the Provo starter adds the 10 checked places, with their Vetted badges, next to
+      the leader's own. Turning it off removes them.
 - [ ] The place is still there after the page reloads and after a new deploy.
-- [ ] Editing and deleting work. Deleting the last place brings the Provo list back.
+- [ ] Editing and deleting work. Deleting the last place brings back the Find places start.
 - [ ] A different browser or device doesn't see the place.
 - [ ] Cards say "Added by you". "Open now" is right in the device's time zone.
 - [ ] On a ZIP outside Utah, both "Search with ChatGPT" and "Search with Claude" open with the
@@ -104,3 +112,11 @@ Typing places in by hand stays, for leaders who don't use AI.
 - [ ] Deployed to the live URL.
 - [ ] Usage: ask the DI worker and at least one leader outside Provo to add three places
       during feedback, and write down what they did.
+
+## Changes
+
+**10 Dec 2026: every place comes from the leader's list (decision 009).** Before, the Provo list
+was the default and a leader's own places replaced it. Now every leader starts on Find places,
+their AI search is the main way to add places, custom places can be typed in, and the
+phone-checked Provo list is an opt-in starter. Why: the app should work the same for a leader
+anywhere, and AI search makes building a list fast enough to be the first step.

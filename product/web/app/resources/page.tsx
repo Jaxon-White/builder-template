@@ -6,7 +6,7 @@ export default async function ResourcesPage({ searchParams }: PageProps<"/resour
   const sp = { ...(await searchParams) };
   const all = await getFinderResources();
   return (
-    <MyPlacesGate view="resources" sp={sp}>
+    <MyPlacesGate view="resources" shared={all} sp={sp}>
       <ResourcesView all={all} sp={sp} />
     </MyPlacesGate>
   );

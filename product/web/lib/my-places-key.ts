@@ -3,11 +3,15 @@
 /** Where a leader's own places are kept in the browser (spec 010). */
 export const MY_PLACES_KEY = "resource-navigator.my-places.v1";
 
-/** Set on <html> while the list has places, so CSS can hide the shared list before React loads. */
-export const HAS_PLACES_ATTR = "data-my-places";
+/** "1" when the leader turned on the phone-checked Provo starter list (decision 009). */
+export const USE_PROVO_KEY = "resource-navigator.use-provo.v1";
 
 /**
- * Runs in <head> before the page paints, so a leader with their own list never sees the
- * Provo places flash up first.
+ * Set on <html> when the server's version of a finder page is exactly right for this device:
+ * the Provo starter is on and the leader has no places of their own. Otherwise CSS hides the
+ * server version until React shows the leader's list (or the Find places start).
  */
-export const HAS_PLACES_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(MY_PLACES_KEY)})||"[]");if(Array.isArray(p)&&p.length)document.documentElement.setAttribute(${JSON.stringify(HAS_PLACES_ATTR)},"")}catch(e){}`;
+export const SHARED_ONLY_ATTR = "data-shared-only";
+
+/** Runs in <head> before the page paints, so the wrong list never flashes up first. */
+export const SHARED_ONLY_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(MY_PLACES_KEY)})||"[]");if(localStorage.getItem(${JSON.stringify(USE_PROVO_KEY)})==="1"&&!(Array.isArray(p)&&p.length))document.documentElement.setAttribute(${JSON.stringify(SHARED_ONLY_ATTR)},"")}catch(e){}`;

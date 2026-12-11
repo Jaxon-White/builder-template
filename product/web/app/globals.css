@@ -41,7 +41,10 @@ h2 {
   letter-spacing: -0.01em;
 }
 
-/* A leader with their own places (spec 010) never sees the shared list, even before React loads. */
-html[data-my-places] .my-places-hidden {
+/*
+ * The server renders finder pages with the shared Provo list. Show that only when it's right for
+ * this device (Provo starter on, no places of their own; decision 009), even before React loads.
+ */
+html:not([data-shared-only]) .shared-only {
   display: none;
 }

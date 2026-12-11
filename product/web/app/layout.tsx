@@ -5,7 +5,7 @@ import { signOut } from "@/app/login/actions";
 import { NavLink } from "@/components/nav-link";
 import { getUser } from "@/lib/auth";
 import { dataNotice } from "@/lib/data";
-import { HAS_PLACES_SCRIPT } from "@/lib/my-places-key";
+import { SHARED_ONLY_SCRIPT } from "@/lib/my-places-key";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -55,14 +55,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   );
 
   return (
-    // The <head> script may add data-my-places before React loads, hence suppressHydrationWarning.
+    // The <head> script may add data-shared-only before React loads, hence suppressHydrationWarning.
     <html
       lang="en"
       className={`${geistSans.variable} ${sourceSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: HAS_PLACES_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: SHARED_ONLY_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <header className="sticky top-0 z-10 bg-primary text-white print:hidden">
