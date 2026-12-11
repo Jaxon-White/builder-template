@@ -195,6 +195,13 @@ export type Resource = DailyHours & {
   website: string;
   /** Where the details came from (URL), for anyone re-checking them. */
   source: string;
+  /**
+   * Set only on a leader's own places (spec 010), which live on their device, never on the
+   * server: "you" when typed in, "ai" when found by their AI.
+   */
+  addedBy?: "you" | "ai";
+  /** IANA time zone for Open/Closed, e.g. "America/Chicago". Unset = Utah (Mountain) time. */
+  timeZone?: string;
 };
 
 /**
@@ -282,5 +289,16 @@ export const EDITABLE_FIELDS = [
 export type EditableField = (typeof EDITABLE_FIELDS)[number];
 export type ResourceChanges = Partial<Pick<Resource, EditableField | "status" | "lastVerified" | "hoursKnown">>;
 
-/** Full state names so "Utah" finds places stored as "UT". Add states as places outside Utah are added. */
-export const STATE_NAMES: Record<string, string> = { UT: "Utah" };
+/** Full state names, so "Utah" finds places stored as "UT", and for picking a state. */
+export const STATE_NAMES: Record<string, string> = {
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado",
+  CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia",
+  HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas",
+  KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts",
+  MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana",
+  NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico",
+  NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma",
+  OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota",
+  TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington",
+  WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", PR: "Puerto Rico",
+};

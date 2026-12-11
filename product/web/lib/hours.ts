@@ -1,6 +1,7 @@
 import { DAYS, type Day, type DailyHours, type Resource } from "@/lib/types";
 
-// All resources are in Utah, so "now" is evaluated in Mountain time regardless of server.
+// Shared places are all in Utah, so "now" is Mountain time regardless of server. A leader's own
+// places (spec 010) carry their device's time zone instead.
 const TIME_ZONE = "America/Denver";
 
 /** "HH:MM-HH:MM" for one day, or "" when closed. */
@@ -9,9 +10,9 @@ export const DAY_HOURS = /^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/;
 /** Days in the order people read a week: Monday first. */
 const WEEK: Day[] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-function localNow(date: Date): { day: Day; minutes: number; ymd: string; yesterdayYmd: string } {
+function localNow(date: Date, timeZone = TIME_ZONE): { day: Day; minutes: number; ymd: string; yesterdayYmd: string } {
   const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: TIME_ZONE,
+    timeZone,
     weekday: "short",
     hour: "2-digit",
     minute: "2-digit",
@@ -39,7 +40,7 @@ function inSeason(r: Resource, ymd: string): boolean {
 
 /** Before or after its season (not just closed for the night). */
 export function outOfSeason(r: Resource, date = new Date()): boolean {
-  const { ymd, yesterdayYmd } = localNow(date);
+  const { ymd, yesterdayYmd } = localNow(date, r.timeZone);
   return !inSeason(r, ymd) && !inSeason(r, yesterdayYmd);
 }
 
@@ -61,7 +62,7 @@ function dayRange(hours: DailyHours, day: Day): { opens: number; closes: number 
 }
 
 export function isOpenNow(r: Resource, date = new Date()): boolean {
-  const { day, minutes, ymd, yesterdayYmd } = localNow(date);
+  const { day, minutes, ymd, yesterdayYmd } = localNow(date, r.timeZone);
   if (r.open24h) return inSeason(r, ymd);
   if (!r.hoursKnown) return false;
 
@@ -100,7 +101,7 @@ function formatDays(days: Day[]): string {
  */
 export function hoursSummary(r: Resource, date = new Date()): string {
   if (outOfSeason(r, date)) {
-    const { ymd } = localNow(date);
+    const { ymd } = localNow(date, r.timeZone);
     return r.seasonStart && ymd < r.seasonStart
       ? `Closed for the season (opens ${formatDate(r.seasonStart)})`
       : "Closed for the season";

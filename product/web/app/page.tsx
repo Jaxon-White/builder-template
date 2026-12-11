@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { MyPlacesGate } from "@/components/my-places-gate";
+import { NeedsGrid } from "@/components/needs-grid";
 import { requireUser } from "@/lib/auth";
 import { getAllResourcesForUpkeep, getFinderResources } from "@/lib/data";
 import { freshness } from "@/lib/freshness";
 import { categoriesOffered } from "@/lib/match";
-import { CATEGORY_LABELS } from "@/lib/types";
 
 export default async function Home({ searchParams }: PageProps<"/">) {
   const user = await requireUser();
@@ -99,18 +100,15 @@ async function OutreachHome() {
 
       <section className="space-y-3">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Or browse by need</h2>
-        <div className="grid grid-cols-2 gap-2">
-          {offered.map((c) => (
-            <Link
-              key={c}
-              href={`/resources?category=${c}`}
-              className="flex min-h-12 items-center rounded-xl border border-border bg-surface px-4 text-sm font-medium hover:border-primary"
-            >
-              {CATEGORY_LABELS[c]}
-            </Link>
-          ))}
-        </div>
+        <MyPlacesGate view="needs">
+          <NeedsGrid offered={offered} />
+        </MyPlacesGate>
       </section>
+
+      <Link href="/my-places" className="block rounded-2xl border border-border bg-surface p-4 text-sm hover:border-primary">
+        <span className="font-semibold">Not near Provo?</span>{" "}
+        <span className="text-muted">Add places near you, by hand or with your own AI.</span>
+      </Link>
     </>
   );
 }

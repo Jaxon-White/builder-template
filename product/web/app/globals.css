@@ -40,3 +40,8 @@ h2 {
   font-family: var(--font-serif);
   letter-spacing: -0.01em;
 }
+
+/* A leader with their own places (spec 010) never sees the shared list, even before React loads. */
+html[data-my-places] .my-places-hidden {
+  display: none;
+}
