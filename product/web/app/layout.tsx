@@ -5,6 +5,7 @@ import { signOut } from "@/app/login/actions";
 import { NavLink } from "@/components/nav-link";
 import { getUser } from "@/lib/auth";
 import { dataNotice } from "@/lib/data";
+import { SHARED_ONLY_SCRIPT } from "@/lib/my-places-key";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -54,7 +55,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   );
 
   return (
-    <html lang="en" className={`${geistSans.variable} ${sourceSerif.variable} h-full antialiased`}>
+    // The <head> script may add data-shared-only before React loads, hence suppressHydrationWarning.
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${sourceSerif.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SHARED_ONLY_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         <header className="sticky top-0 z-10 bg-primary text-white print:hidden">
           <div className="mx-auto flex max-w-md items-center justify-between gap-2 px-4 py-3">
@@ -75,11 +84,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <span>
                 Signed in as <span className="font-medium text-white">{user.name}</span>
               </span>
-              <form action={signOut}>
-                <button type="submit" className="underline hover:text-white">
-                  Sign out
-                </button>
-              </form>
+              <span className="flex items-center gap-3">
+                <Link href="/my-places" className="underline hover:text-white">
+                  My places
+                </Link>
+                <form action={signOut}>
+                  <button type="submit" className="underline hover:text-white">
+                    Sign out
+                  </button>
+                </form>
+              </span>
             </div>
           )}
         </header>

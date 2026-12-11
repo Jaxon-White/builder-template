@@ -19,8 +19,25 @@ export function OpenBadge({ open, always, unknown }: { open: boolean; always?: b
   );
 }
 
+/** A leader's own places (spec 010) open on their device; shared places on the server. */
+export function detailHref(r: Resource): string {
+  return r.addedBy ? `/my-places/${r.id}` : `/resources/${r.id}`;
+}
+
 /** Vetted = confirmed by phone recently (see isVetted). `detail` adds when it was checked. */
 export function VettedBadge({ resource: r, detail }: { resource: Resource; detail?: boolean }) {
+  if (r.addedBy) {
+    // Never checked by the upkeep team, so never "Vetted".
+    return (
+      <span
+        className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${
+          r.addedBy === "ai" ? "bg-amber-50 text-amber-900" : "bg-primary-soft text-primary"
+        }`}
+      >
+        {r.addedBy === "ai" ? "Found by AI · call to confirm" : "Added by you"}
+      </span>
+    );
+  }
   const vetted = isVetted(r);
   return (
     <span
@@ -94,10 +111,10 @@ export function ResourceCard({
 
   return (
     <article className="space-y-3 rounded-2xl border border-border bg-surface p-4 shadow-sm">
-      <Link href={`/resources/${r.id}`} className="block space-y-1.5">
+      <Link href={detailHref(r)} className="block space-y-1.5">
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <span className="text-xs font-semibold uppercase tracking-wide text-muted">
-            {CATEGORY_LABELS[r.category]} · {r.city}
+            {[CATEGORY_LABELS[r.category], r.city].filter(Boolean).join(" · ")}
           </span>
           <span className="flex items-center gap-2">
             <VettedBadge resource={r} />
@@ -122,7 +139,7 @@ export function ResourceCard({
           <TagChips tags={tags} resource={r} />
           {all.length > tags.length && (
             <Link
-              href={`/resources/${r.id}`}
+              href={detailHref(r)}
               className="inline-block rounded-full border border-border px-3 py-1 text-xs font-medium text-primary hover:border-primary"
             >
               +{all.length - tags.length} more

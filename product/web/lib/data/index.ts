@@ -27,7 +27,7 @@ const source = pickSource();
 /** Banner text explaining what kind of data is showing, or null for none. */
 export const dataNotice: string | null =
   DATA_SOURCE === "local"
-    ? "Prototype · real places, still being confirmed by phone. Call ahead."
+    ? "Prototype · places may be unconfirmed. Call ahead before sending anyone."
     : DATA_SOURCE === "sharepoint"
       ? null
       : "Prototype · sample data, not real organizations";

@@ -40,3 +40,11 @@ h2 {
   font-family: var(--font-serif);
   letter-spacing: -0.01em;
 }
+
+/*
+ * The server renders finder pages with the shared Provo list. Show that only when it's right for
+ * this device (Provo starter on, no places of their own; decision 009), even before React loads.
+ */
+html:not([data-shared-only]) .shared-only {
+  display: none;
+}
