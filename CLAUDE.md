@@ -23,11 +23,11 @@ a brand new session act like a colleague who already knows what you are working 
 
 - **This sprint's goal:** Sprint 6: a standard tag list exists, and search matches everyday words
   to those tags (sprints/sprint-6-plan.md).
-- **In progress:** "My places" with AI search (spec 010) is on the `my-places` branch with a
-  Vercel preview, not yet merged. Next step: test the ChatGPT and Claude buttons and return link
+- **In progress:** "My places" with AI search (spec 010) is live (merged to `main` 10 Dec 2026)
+  but not yet tested end to end. Next step: test the ChatGPT and Claude buttons and return link
   with real accounts on a ZIP outside Utah.
-- **Live at:** https://resource-navigator-provo.vercel.app (demo sign-in, Provo places only until
-  `my-places` merges)
+- **Live at:** https://resource-navigator-provo.vercel.app (demo sign-in, includes My places and
+  AI search)
 - **Biggest open risks:**
   - Assuming the church wants this app. The professor brought the idea; no bishop or Relief
     Society president has confirmed the need yet.
